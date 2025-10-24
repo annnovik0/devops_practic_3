@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  service_a:
+    build: ./service_a
+    container_name: microservice_a
+    ports:
+      - "5000:5000"
+    networks:
+      - microservices_network
+    restart: unless-stopped
+
+  service_b:
+    build: ./service_b
+    container_name: microservice_b
+    ports:
+      - "5001:5001"
+    depends_on:
+      - service_a
+    networks:
+      - microservices_network
+    restart: unless-stopped
+
+networks:
+  microservices_network:
+    driver: bridge
