@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  nginx:
+    image: nginx_proxy
+    build: ./nginx
+    ports:
+      - "80:80"
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+    networks:
+      - microservices_network
+
+  service_a:
+    image: microservice_a
+    build: ./service_a
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+    networks:
+      - microservices_network
+
+  service_b:
+    image: microservice_b
+    build: ./service_b
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+    networks:
+      - microservices_network
+
+networks:
+  microservices_network:
+    driver: overlay
